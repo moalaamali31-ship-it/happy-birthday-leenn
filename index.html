@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #2f3e2c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .card {
+    background: #3f4e3a;
+    width: 320px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+    animation: floatCard 4s ease-in-out infinite;
+  }
+  h1 { margin-top: 0; color: #d4f8c4; }
+  .emoji-display { font-size: 2.2rem; margin: 15px 0; min-height: 40px; }
+  .heart-btn {
+    background: #6b7c55;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    position: absolute;
+  }
+  .heart-btn:hover { transform: scale(1.08); }
+  .music-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #4b5a3a;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .music-btn:hover { transform: scale(1.1); }
+  @keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎉 Happy Birthday 🎈🌸</h1>
+  <div class="emoji-display" id="emojiDisplay"></div>
+  <button id="heartBtn" class="heart-btn">Press me ❤️</button>
+
+  <audio id="audioPlayer" src="https://files.catbox.moe/ffylj8.mp3"></audio>
+  <button class="music-btn" onclick="toggleMusic()">▶️ تشغيل</button>
+</div>
+
+<script>
+let clickCount = 0;
+const btn = document.getElementById('heartBtn');
+const display = document.getElementById('emojiDisplay');
+
+function randomizeButtonPosition() {
+  const card = document.querySelector('.card');
+  const maxX = card.offsetWidth - btn.offsetWidth - 20;
+  const maxY = card.offsetHeight - btn.offsetHeight - 20;
+  btn.style.left = Math.random() * maxX + 'px';
+  btn.style.top = Math.random() * maxY + 'px';
+}
+
+btn.addEventListener('click', () => {
+  clickCount++;
+  if (clickCount === 1) {
+    display.textContent = '🌳';
+    btn.textContent = 'Press me harder 🤍';
+    randomizeButtonPosition();
+  } else if (clickCount === 2) {
+    display.textContent = '🤍';
+    btn.textContent = 'كبسي شوي شوي هل المرة 💗';
+    randomizeButtonPosition();
+  } else if (clickCount === 3) {
+    display.textContent = '🍊 كل عام و انتي بخير لنوش';
+    btn.style.display = 'none';
+  }
+});
+
+function toggleMusic() {
+  const audio = document.getElementById('audioPlayer');
+  const btn = document.querySelector('.music-btn');
+  if (audio.paused) {
+    audio.play();
+    btn.textContent = '⏸️ إيقاف';
+  } else {
+    audio.pause();
+    btn.textContent = '▶️ تشغيل';
+  }
+}
+</script>
+</body>
+</html>
